@@ -1,0 +1,58 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+.venv/
+
+# Next.js
+.next/
+out/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# AI models and caches
+.cache/
+huggingface/
+*.safetensors
+
+# Private user data
+storage/
+uploads/
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs and generated files
+*.log
+coverage/
+dist/
+build/
+
+# Local editor settings
+.vscode/
+
+# Local data
+services/api/data/*.json
+!services/api/data/examples/
+
+# Test-generated temporary files
+.test-temp-contractaudit/
+.pytest_cache/
+.coverage
+htmlcov/
+test-results/
+playwright-report/
+
+# TypeScript build cache
+*.tsbuildinfo
+
+# Build tooling
+.turbo/

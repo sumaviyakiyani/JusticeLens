@@ -1,0 +1,16 @@
+{
+  "_readme": "Template only: placeholders and reuse_authorized=false are not ingestible. No judgment in the current research pass has documented reuse permission. Copy and complete only after independently confirming the exact official record and permission or applicable license for ingestion/AI search; record its scope in reuse_note. Availability on a court website is not reuse permission. Run from services/api: python -m app.ingest judgments data/judgments.json.",
+  "items": [
+    {
+      "court": "<court name>",
+      "title": "<case title>",
+      "decided_on": "YYYY-MM-DD",
+      "citation": "<citation if one exists, otherwise null>",
+      "jurisdiction": "PK",
+      "source_url": "<HTTPS URL of the original judgment on an allowlisted official host>",
+      "file": "judgments/<your-downloaded-file>.pdf",
+      "reuse_authorized": false,
+      "reuse_note": "<documented permission or applicable license and its scope>"
+    }
+  ]
+}

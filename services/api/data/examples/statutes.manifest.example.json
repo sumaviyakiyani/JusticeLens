@@ -1,0 +1,18 @@
+{
+  "_readme": "Copy this file, replace every value with a real document you have obtained from an official source, and run: python -m app.ingest statutes data/statutes.json. Paths are relative to this manifest. Do not ingest text you have not checked against the official publication.",
+  "items": [
+    {
+      "title": "<exact title of the Act as published>",
+      "jurisdiction": "PK",
+      "province": null,
+      "doc_type": "statute",
+      "provision": null,
+      "publication_date": "YYYY-MM-DD",
+      "effective_date": "YYYY-MM-DD",
+      "amendment_status": "unverified",
+      "source_url": "<URL of the official page this text came from>",
+      "file": "statutes/<your-downloaded-file>.pdf",
+      "status_note": "State whether current amendment/repeal status was verified, and how; record remaining uncertainty explicitly."
+    }
+  ]
+}

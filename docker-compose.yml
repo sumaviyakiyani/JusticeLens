@@ -1,0 +1,17 @@
+
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: justicelens-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: justicelens
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: change_this_password
+    ports:
+      - "5433:5432"
+    volumes:
+      - justicelens_pgdata:/var/lib/postgresql/data
+
+volumes:
+  justicelens_pgdata:
