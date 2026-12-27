@@ -1,0 +1,118 @@
+{
+  "_readme": "Source PDFs downloaded from official government law portals on 2026-12-20 and 2026-12-25. Original PDFs are preserved. Punjab employment-law records below are primary texts, not a verified consolidated statement of law in force. Consult each status_note, especially the Punjab Labour Code commencement and conditional repeals, before relying on them.",
+  "items": [
+    {
+      "title": "The Contract Act, 1872",
+      "jurisdiction": "PK",
+      "province": null,
+      "doc_type": "statute",
+      "provision": null,
+      "effective_date": "1872-04-25",
+      "source_url": "https://pakistancode.gov.pk/alpha/UY2FqaJw1-apaUY2Fqa-a50%3D-sg-jjjjjjjjjjjjj",
+      "file": "statutes/contract-act-1872-pakistan-code.pdf",
+      "status_note": "Official Pakistan Code identifies and publishes this Act, and the Ministry of Law and Justice document history lists versions dated 1886, 1899, 1930 and 1960. The current amendment, consolidation and repeal status of the downloaded PDF was not independently confirmed as of 2026-12-20. Check the latest official Gazette before relying on it."
+    },
+    {
+      "title": "The Punjab Rented Premises Act 2009 (VII of 2009)",
+      "jurisdiction": "PK",
+      "province": "Punjab",
+      "doc_type": "statute",
+      "provision": null,
+      "effective_date": "2009-11-17",
+      "source_url": "https://punjablaws.punjab.gov.pk/en/show_article/VGECNlFmW2I-",
+      "file": "statutes/punjab-rented-premises-act-2009-official.pdf",
+      "status_note": "The official Punjab laws portal publishes this text and the Punjab Gazette index records the 2009 enactment. This downloaded PDF is the 2009 Act; later amendments and current consolidated status were not independently reconciled as of 2026-12-20. Check current Punjab Gazette publications before relying on it."
+    },
+    {
+      "title": "The Industrial and Commercial Employment (Standing Orders) Ordinance, 1968 (VI of 1968)",
+      "jurisdiction": "PK",
+      "province": "Punjab",
+      "doc_type": "statute",
+      "provision": "Standing Order 12",
+      "publication_date": "1968-05-22",
+      "effective_date": "1968-05-22",
+      "amendment_status": "unverified",
+      "source_url": "https://punjablaws.punjab.gov.pk/uploads/articles/39-industrial-and-commercial-employment-standing-orders-ordinance-1968-vi-of-1968-pdf.pdf",
+      "file": "statutes/industrial-commercial-standing-orders-ordinance-1968-punjab.pdf",
+      "status_note": "Primary text downloaded from the official Punjab laws portal. It contains Standing Order 12 on termination, Standing Order 1 on workman categories, and section 1(4) on establishment coverage; the text references the Punjab Industrial Relations Act 2010 and the 2012 Punjab amendment. The Punjab Labour Code 2026 section 435 lists this Ordinance for repeal, but section 1(3) of that Code requires a separate Gazette commencement notification. The official Gazette index was checked on 2026-12-25 and no commencement notice was located, so current force/repeal and the complete amendment history are unverified."
+    },
+    {
+      "title": "The Punjab Shops and Establishments Ordinance, 1969 (VIII of 1969)",
+      "jurisdiction": "PK",
+      "province": "Punjab",
+      "doc_type": "statute",
+      "provision": "Section 19",
+      "publication_date": "1969-06-30",
+      "effective_date": "1969-06-30",
+      "amendment_status": "unverified",
+      "source_url": "https://punjablaws.punjab.gov.pk/uploads/articles/the_west_pakistan_shops_and_establishments_ordinance-_1969-pdf.pdf",
+      "file": "statutes/shops-establishments-ordinance-1969-punjab.pdf",
+      "status_note": "Primary Ordinance text downloaded from the official Punjab laws portal. Section 19 covers termination and distinguishes permanent employees from temporary employees and apprentices. The portal separately publishes the Punjab Shops and Establishments (Amendment) Ordinance 2018 and the Punjab Shops and Establishments (Amendment) Act 2023; this record is not a fully reconciled amendment history. The Punjab Labour Code 2026 section 435 lists the Ordinance for repeal, subject to the Code's notification-dependent commencement in section 1(3), which was not confirmed from the official Gazette index as of 2026-12-25."
+    },
+    {
+      "title": "The Punjab Shops and Establishments (Amendment) Act 2023 (VI of 2023)",
+      "jurisdiction": "PK",
+      "province": "Punjab",
+      "doc_type": "statute",
+      "provision": null,
+      "publication_date": "2023-02-17",
+      "effective_date": "2023-02-17",
+      "amendment_status": "unverified",
+      "source_url": "https://punjablaws.punjab.gov.pk/uploads/articles/punjab-shops-and-establishments-amendment-act-2023-pdf.pdf",
+      "file": "statutes/shops-establishments-amendment-act-2023-punjab.pdf",
+      "status_note": "Official Punjab Gazette portal identifies this as Act VI of 2023, promulgated 2023-02-17; the Act says it comes into force at once. The Punjab Labour Code 2026 section 435 lists the principal Shops and Establishments Ordinance for repeal, subject to notification-dependent commencement under section 1(3); current effect of the amendment therefore depends on an unresolved commencement/repeal question."
+    },
+    {
+      "title": "The Punjab Industrial Relations Act 2010 (XIX of 2010)",
+      "jurisdiction": "PK",
+      "province": "Punjab",
+      "doc_type": "statute",
+      "provision": "Section 33",
+      "publication_date": "2010-12-09",
+      "effective_date": "2010-12-09",
+      "amendment_status": "unverified",
+      "source_url": "https://punjablaws.punjab.gov.pk/uploads/articles/THE_PUNJAB_INDUSTRIAL_RELATIONS_ACT_2010.doc.pdf",
+      "file": "statutes/punjab-industrial-relations-act-2010.pdf",
+      "status_note": "Primary Act text downloaded from the official Punjab laws portal. Section 33 provides a written individual-grievance route and time limits. The Punjab Labour Code 2026 section 435 lists this Act for repeal, subject to the Code's notification-dependent commencement in section 1(3); no commencement notice was located in the official Gazette index as of 2026-12-25, and the Act's complete amendment history has not been reconciled."
+    },
+    {
+      "title": "The Punjab Domestic Workers Act, 2019 (II of 2019)",
+      "jurisdiction": "PK",
+      "province": "Punjab",
+      "doc_type": "statute",
+      "provision": "Section 13",
+      "publication_date": "2019-01-25",
+      "effective_date": "2019-01-25",
+      "amendment_status": "unverified",
+      "source_url": "https://punjablaws.punjab.gov.pk/uploads/articles/the-punjab-domestic-workers-act-2018-docx-pdf.pdf",
+      "file": "statutes/punjab-domestic-workers-act-2019.pdf",
+      "status_note": "Primary Act text downloaded from the official Punjab laws portal; section 13 concerns termination of domestic workers. The Punjab Labour Code 2026 section 435 lists this Act for repeal, subject to the Code's notification-dependent commencement in section 1(3); current force/repeal and any later amendments remain unverified as of 2026-12-25."
+    },
+    {
+      "title": "The Punjab Home-Based Workers Act 2023 (V of 2023)",
+      "jurisdiction": "PK",
+      "province": "Punjab",
+      "doc_type": "statute",
+      "provision": null,
+      "publication_date": "2023-02-17",
+      "effective_date": "2023-02-17",
+      "amendment_status": "unverified",
+      "source_url": "https://punjablaws.punjab.gov.pk/uploads/articles/punjab-home-based-workers-act-2023-pdf.pdf",
+      "file": "statutes/punjab-home-based-workers-act-2023.pdf",
+      "status_note": "Primary Act text downloaded from the official Punjab laws portal; it addresses the home-based worker category and rights but does not establish a general notice period in the retrieved text. The Punjab Labour Code 2026 section 435 lists this Act for repeal, subject to the Code's notification-dependent commencement in section 1(3); current force/repeal remains unverified as of 2026-12-25."
+    },
+    {
+      "title": "The Punjab Labour Code 2026 (IX of 2026)",
+      "jurisdiction": "PK",
+      "province": "Punjab",
+      "doc_type": "statute",
+      "provision": "Sections 146-155",
+      "publication_date": "2026-02-10",
+      "effective_date": null,
+      "amendment_status": "unverified",
+      "source_url": "https://punjablaws.punjab.gov.pk/uploads/articles/85-of-2025-the-punjab-labour-code-2025_with_contents-pdf.pdf",
+      "file": "statutes/punjab-labour-code-2026-act-ix.pdf",
+      "status_note": "The official Punjab Code publishes this Act as Act IX of 2026, promulgated 2026-02-10. Sections 146-155 address termination, notice, misconduct, and disciplinary process; section 150 specifies 30 days' notice or last-drawn 30 days' remuneration, except gross misconduct, and a 14-day rule for micro-enterprises. Section 1(3) makes commencement dependent on a Government notification in the official Gazette. The official Gazette index was checked on 2026-12-25, but no commencement notification was located; provisions and section 435 repeals must not be presented as operative until commencement is verified."
+    }
+  ]
+}

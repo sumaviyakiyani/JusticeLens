@@ -11,7 +11,7 @@ function Fraud() {
   const run = async (d: Doc) => {
     setDoc(d); setRes(null); setErr(''); if (d.status !== 'ready') return
     setBusy(true)
-    try { const r = await api('/api/fraud/analyze', { body: { document_id: d.id } }); setRes(r.result); setId(r.id) } catch (x: any) { setErr(x.message) } finally { setBusy(false) }
+    try { const r = await api('/api/fraud/analyze', { body: { document_id: d.id }, timeoutMs: 180_000 }); setRes(r.result); setId(r.id) } catch (x: any) { setErr(x.message) } finally { setBusy(false) }
   }
   return (
     <div className="space-y-5">

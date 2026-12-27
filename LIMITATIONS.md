@@ -21,3 +21,7 @@
 - Reports are Word (.docx) only.
 - Local-disk storage only (Supabase Storage adapter not written; `app/storage.py` shows the interface).
 - Single-process in-memory rate limiting; login token in local storage; no password reset or email verification.
+- Live research removes CNIC, mobile, IBAN and email patterns before querying Tavily. Names, addresses and other personal details are still sent.
+- Rights citations are checked to be retrieved sources, not to support the statement attached to them. Draft letter text and follow-up messages are not citation-checked.
+- Contract analysis contains rules keyed to specific sample-contract sentences (`app/routers/contracts.py`), so test results overstate accuracy on other contracts.
+- Six backend tests need `services/api/data/statutes.json`, which is not in the repository.

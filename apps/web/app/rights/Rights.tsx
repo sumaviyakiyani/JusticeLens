@@ -97,7 +97,7 @@ export function Rights() {
                 <div className="flex flex-wrap gap-2 text-xs"><span className="rounded-full bg-violet-300/15 px-2 py-1">Live web source</span><span className="rounded-full bg-white/10 px-2 py-1">{s.jurisdiction}</span><span className="rounded-full bg-amber-300/15 px-2 py-1">{verificationLabel(s.verification_status)}</span></div>
                 <a className="mt-2 block underline" href={s.source_url} target="_blank" rel="noreferrer">{s.title}</a>
                 <p className="mt-1 text-xs text-sky-100/65">{s.official_source_name} · Retrieved: {s.retrieval_date}</p>
-                {s.exact_provision && <p className="mt-1 text-xs text-sky-50/90">Verified provision: {s.exact_provision}</p>}
+                {s.exact_provision && <p className="mt-1 text-xs text-sky-50/90">Matched provision (not verified): {s.exact_provision}</p>}
                 {s.supporting_passage && <p className="mt-1 text-xs text-sky-50/80">Supporting passage: {s.supporting_passage}</p>}
                 {s.extraction_limit && <p className="mt-1 text-xs text-amber-100/80">Document limitation: {s.extraction_limit}</p>}
                 {s.status_note && <p className="mt-1 text-xs text-amber-100/80">{s.status_note}</p>}

@@ -57,6 +57,22 @@ OFFICIAL_DOMAINS = {
 MAX_LIVE_DOCUMENT_BYTES = 25 * 1024 * 1024
 MAX_DOCUMENT_REDIRECTS = 3
 RANK_THRESHOLD = 0.35
+EMPLOYMENT_TOPIC = re.compile(
+    r"\b(?:employ\w*|workman|workers?|wages?|salary|dismiss\w*|fired|job|labou?r|standing orders?|resign\w*|gratuity)\b", re.I
+)
+_PERSONAL_IDENTIFIERS = [
+    re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+"),  # email
+    re.compile(r"\bPK\d{2}[ ]?[A-Z]{4}(?:[ ]?\d){16}\b", re.I),  # IBAN
+    re.compile(r"\b\d{5}[- ]?\d{7}[- ]?\d\b"),  # CNIC
+    re.compile(r"(?<!\d)(?:\+92|0092|0)[- ]?3\d{2}[- ]?\d{7}(?!\d)"),  # mobile
+]
+
+
+def redact_identifiers(text: str) -> str:
+    """Strip common identifiers before text leaves for the search provider. Names and addresses are NOT detected."""
+    for pattern in _PERSONAL_IDENTIFIERS:
+        text = pattern.sub("[removed]", text)
+    return text
 
 
 class LegalSearchProvider(Protocol):
@@ -97,6 +113,7 @@ class TavilyLegalSearchProvider:
                 "official_portals": official_portals(jurisdiction),
             }
 
+        query = redact_identifiers(query)
         domains = _search_domains(jurisdiction)
         primary_query = build_live_query(query, jurisdiction)
         status_query = build_status_query(query, jurisdiction)
@@ -250,6 +267,8 @@ def build_live_query(query: str, jurisdiction: Jurisdiction) -> str:
     ]
     context.extend(term for term in legal_terms if term in lower)
     context_text = " ".join(dict.fromkeys(context))
+    if not EMPLOYMENT_TOPIC.search(text):
+        return f"{text} {jurisdiction} Pakistan applicable legislation act ordinance current law"
     return (
         f"{text} {jurisdiction} Pakistan applicable legislation act ordinance "
         f"Industrial and Commercial Employment Standing Orders {context_text} "
@@ -258,10 +277,10 @@ def build_live_query(query: str, jurisdiction: Jurisdiction) -> str:
 
 
 def build_status_query(query: str, jurisdiction: Jurisdiction) -> str:
-    return (
-        f"{jurisdiction} Pakistan official Gazette amendment repeal current status "
-        f"{query} Industrial and Commercial Employment Standing Orders"
-    )
+    status_query = f"{jurisdiction} Pakistan official Gazette amendment repeal current status {query}"
+    if EMPLOYMENT_TOPIC.search(query):
+        status_query += " Industrial and Commercial Employment Standing Orders"
+    return status_query
 
 
 def _relevance_score(result: dict, query: str, jurisdiction: Jurisdiction) -> float:

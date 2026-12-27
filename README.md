@@ -21,7 +21,7 @@ AI legal intelligence for Pakistan, with four tools behind an interactive 3D wor
 | PostgreSQL 15+ **with pgvector** | database + search | Local: install PostgreSQL and the `pgvector` package. Hosted: Supabase or Neon (pgvector included) |
 | Tesseract OCR | reads scanned files and photos | Ubuntu: `sudo apt install tesseract-ocr` · macOS: `brew install tesseract` · Windows: [UB Mannheim installer](https://github.com/UB-Mannheim/tesseract/wiki), then add its install directory to PATH |
 | **Groq API key + model name** (required) | contract/fraud/rights analysis | console.groq.com |
-| Local BGE model (default, downloaded on first use) | legal search embeddings | [BAAI/bge-base-en-v1.5](https://huggingface.co/BAAI/bge-base-en-v1.5), cached under `HUGGINGFACE_CACHE_DIR` |
+| Local BGE model (default, **download it once before starting**, see section 3) | legal search embeddings | [BAAI/bge-base-en-v1.5](https://huggingface.co/BAAI/bge-base-en-v1.5), cached under `HUGGINGFACE_CACHE_DIR` |
 
 Optional: Gemini embeddings can be selected with `EMBEDDING_PROVIDER=gemini` and require `GEMINI_API_KEY`; billing and quota depend on your Google project. Supabase Storage is *not* required; uploads are stored privately on the server's disk (`STORAGE_DIR`).
 
@@ -63,6 +63,8 @@ python3 -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 alembic upgrade head               # creates all tables
+# The API never downloads the embedding model itself. Fetch it once, using the same cache folder as HUGGINGFACE_CACHE_DIR in .env:
+python -c "from sentence_transformers import SentenceTransformer as S; S('BAAI/bge-base-en-v1.5', cache_folder=r'<HUGGINGFACE_CACHE_DIR>')"
 uvicorn app.main:app --port 8000
 ```
 Check http://localhost:8000/api/health — it should show `"database": true, "pgvector": true`, and `llm_configured`/`gemini_configured` true once your keys are in `.env`.
@@ -147,7 +149,7 @@ Notes:
 - Text is split into ~1,500-character passages and embedded locally with `BAAI/bge-base-en-v1.5` by default (`EMBEDDING_PROVIDER=local`). The model is MIT-licensed and its files are cached under `HUGGINGFACE_CACHE_DIR`. Set `EMBEDDING_PROVIDER=gemini` only if you intentionally provide and test Gemini credentials.
 - Large corpora take time and disk space to embed locally; start with a handful of reviewed Acts.
 - Scanned judgments are read with OCR, which can contain mistakes.
-- Contract analysis can use the contract's explicit governing-law clause or a user-supplied jurisdiction code and searches only that jurisdiction's configured corpus. Rights and Case Law remain restricted to `PK`.
+- Contract analysis reviews wording only; it does not check the contract against any law. Rights and Case Law are restricted to `PK`.
 
 ## 6. API documentation
 Interactive docs: http://localhost:8000/docs (all routes, try them out after clicking *Authorize* with a token from `/api/auth/login`).
@@ -158,7 +160,7 @@ Case Law results show the recorded case title, court, optional citation/date, re
 |---|---|
 | `POST /api/auth/register`, `/login`, `GET /me`, `PUT /consent` | accounts and AI-processing consent |
 | `POST /api/documents/upload`, `GET /api/documents`, `GET/DELETE /api/documents/{id}` | upload, list, read, delete documents |
-| `POST /api/contracts/analyze` | `{document_id, jurisdiction_override?}` → clause analysis; a blank override uses only an explicit governing-law clause |
+| `POST /api/contracts/analyze` | `{document_id}` → clause analysis of the wording only |
 | `POST /api/fraud/analyze` | `{document_id}` → indicators, extracted details, verification steps |
 | `POST /api/rights/chat` | `{messages[]}` → follow-ups or sourced answer |
 | `POST /api/rights/draft` | `{messages[], draft_type, recipient?}` → editable draft |

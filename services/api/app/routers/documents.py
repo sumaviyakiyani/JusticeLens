@@ -50,9 +50,9 @@ def owned(db: Session, user: User, doc_id: str) -> Document:
 
 
 @router.post("/upload", status_code=201, response_model=DocumentOut)
-async def upload(file: UploadFile, user: User = Depends(current_user), db: Session = Depends(get_db)):
+def upload(file: UploadFile, user: User = Depends(current_user), db: Session = Depends(get_db)):
     limit = get_settings().max_upload_mb * 1024 * 1024
-    data = await file.read(limit + 1)
+    data = file.file.read(limit + 1)  # sync route: OCR runs in a worker thread, not the event loop
     if len(data) > limit:
         raise HTTPException(413, f"File is larger than {get_settings().max_upload_mb} MB.")
     if not data:

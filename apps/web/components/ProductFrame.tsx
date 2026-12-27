@@ -25,7 +25,7 @@ function Consent() {
   return (
     <div className={`${card} mx-auto max-w-xl space-y-3`}>
       <h2 className="text-lg font-semibold">Before you use AI analysis</h2>
-      <p className="text-sm text-sky-100/80">Contract text is sent to Groq for AI analysis. Search embeddings use the configured local BGE model by default. Do not upload anything you are not comfortable sharing with the configured services. You can delete any document you upload.</p>
+      <p className="text-sm text-sky-100/80">Document text and your questions are sent to Groq for AI analysis. If live legal research is enabled, your rights questions are also sent to Tavily; common identifiers such as CNIC and phone numbers are removed first, but names and addresses are not. Search embeddings use the configured local BGE model by default. Do not upload anything you are not comfortable sharing with the configured services. You can delete any document you upload.</p>
       {err && <ErrorBox msg={err} />}
       <button className={btn} onClick={() => setConsent(true).catch(x => setErr(x.message))}>I agree</button>
     </div>)

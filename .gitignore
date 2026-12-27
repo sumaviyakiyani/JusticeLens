@@ -42,6 +42,7 @@ build/
 # Local data
 services/api/data/*.json
 !services/api/data/examples/
+!services/api/data/statutes.json
 
 # Test-generated temporary files
 .test-temp-contractaudit/
