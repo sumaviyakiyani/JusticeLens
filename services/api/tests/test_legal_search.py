@@ -254,3 +254,20 @@ def test_amendment_status_remains_unverified_and_no_provision_is_fabricated():
     assert source["repeal_status"] == "unverified"
     assert source["exact_provision"] is None
     assert source["supporting_passage"] is None
+
+
+def test_non_employment_query_is_not_steered_to_employment_law():
+    from app.services.legal_search import build_status_query
+
+    question = "My landlord has not returned my deposit."
+    for query in (build_live_query(question, "Sindh"), build_status_query(question, "Sindh")):
+        assert "Standing Orders" not in query and "wages" not in query
+
+
+def test_identifiers_are_removed_before_live_search():
+    from app.services.legal_search import redact_identifiers
+
+    text = redact_identifiers("CNIC 35202-1234567-1, phone 0300-1234567, mail a.b@example.com, section 12 of 1968")
+    for secret in ("35202", "1234567", "example.com"):
+        assert secret not in text
+    assert "section 12 of 1968" in text

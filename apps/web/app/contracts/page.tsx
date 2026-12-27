@@ -29,7 +29,8 @@ function Contracts() {
           <p className="mt-2 text-sm text-sky-100/70">{res.overall_rationale}</p>
           <div className="mt-4 flex gap-3"><button className={btn} disabled={!!dl} onClick={() => { setDl('busy'); downloadReport(id, 'justicelens-contract-report.docx').catch(x => setErr(x.message)).finally(() => setDl('')) }}>{dl ? 'Preparing…' : 'Download report (.docx)'}</button></div>
         </section>
-        {res.clauses.length === 0 && <Notice tone="ok">No clear risk was found in the checked text.</Notice>}
+        {res.limitations?.length > 0 && <Notice tone="warn"><b>Limits of this analysis</b><ul className="mt-1 list-disc pl-5">{res.limitations.map((l: string) => <li key={l}>{l}</li>)}</ul></Notice>}
+        {res.clauses.length === 0 && <Notice tone="warn">No clear risk was verified in the checked text. This does not mean the contract is safe.</Notice>}
         {res.clauses.map((c: any, i: number) => (
           <article key={i} className={`${card} space-y-3`}>
             <div className="flex flex-wrap items-center gap-3"><h3 className="font-semibold">{c.title}</h3><Sev level={c.severity} /></div>
@@ -39,6 +40,7 @@ function Contracts() {
             <Quote text={c.evidence_quote} verified={c.evidence_verified} page={c.page} />
             {c.not_specified && <p className="text-sm text-sky-100/80"><b>Missing detail:</b> {c.not_specified}</p>}
           </article>))}
+        {res.missing_or_unclear?.length > 0 && <section className={card}><h3 className="font-semibold">Missing or unclear</h3><ul className="mt-2 list-disc pl-5 text-sm text-sky-100/80">{res.missing_or_unclear.map((m: string) => <li key={m}>{m}</li>)}</ul></section>}
         <footer className="border-t border-white/10 pt-3 text-xs text-sky-100/55">JusticeLens explains contract wording for general information. It does not provide legal advice or compare the contract with any country's laws.</footer>
       </>}
     </div>)

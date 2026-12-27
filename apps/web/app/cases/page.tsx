@@ -102,6 +102,7 @@ function Cases() {
     setDetailError('')
     try {
       setResponse(await api<SearchResponse>('/api/cases/search', {
+        timeoutMs: 90_000,
         body: {
           query,
           court: court || null,

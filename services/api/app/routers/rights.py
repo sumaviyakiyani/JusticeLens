@@ -180,7 +180,8 @@ def chat(
             rights.append({"statement": it.statement, "source_labels": ok})
     used = {l for x in rights for l in x["source_labels"]}
     mode = r.mode if (r.mode == "follow_up" or rights) else "follow_up"
-    if mode == "follow_up" and r.mode == "answer" and not rights:
+    # An "answer" with no surviving citation is unsupported model text, so none of it is shown.
+    if r.mode == "answer" and not rights and r.jurisdiction != "other_country":
         msg = "No verified source was found for this legal question in the selected jurisdiction."
     else:
         msg = r.message if (mode == r.mode) else r.message + "\n\nNo verified source was found for this legal question in the selected jurisdiction."

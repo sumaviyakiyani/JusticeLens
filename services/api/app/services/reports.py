@@ -68,8 +68,8 @@ def _merge_unique_findings(clauses: list[dict]) -> list[dict]:
 def public_contract_result(r: dict) -> dict:
     """Remove internal processing notes from both current and previously saved reports."""
     result = dict(r)
-    result["limitations"] = []
-    result["missing_or_unclear"] = []
+    result["limitations"] = [x for x in r.get("limitations", []) if not _INTERNAL_LIMITATION.search(x)]
+    result["missing_or_unclear"] = list(r.get("missing_or_unclear", []))
     result.pop("jurisdiction", None)
     result.pop("legal_coverage", None)
     result.pop("related_sources", None)
@@ -221,6 +221,12 @@ def contract_docx(r: dict) -> bytes:
         if c.get("not_specified"):
             d.add_paragraph().add_run("Missing detail:").bold = True
             d.add_paragraph(_short_text(c["not_specified"], 140))
+
+    for heading, key in (("Missing or unclear", "missing_or_unclear"), ("Limits of this analysis", "limitations")):
+        if r[key]:
+            d.add_heading(heading, 1)
+            for item in r[key]:
+                d.add_paragraph(item, style="List Bullet")
 
     footer = d.sections[0].footer.paragraphs[0]
     footer.alignment = WD_ALIGN_PARAGRAPH.CENTER

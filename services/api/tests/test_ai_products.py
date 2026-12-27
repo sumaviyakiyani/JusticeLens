@@ -1199,6 +1199,7 @@ def test_rights_answer_with_no_valid_source_becomes_follow_up(client, consenting
         rights=[RightItem(statement="Unsourced.", source_labels=[])])
     r = client.post("/api/rights/chat", json={"jurisdiction": "Punjab", "messages": [{"role": "user", "content": "help"}]}, headers=consenting).json()
     assert r["mode"] == "follow_up" and r["rights"] == [] and r["next_steps"] == [] and "No verified source was found" in r["message"]
+    assert "You surely have this right" not in r["message"]
 
 
 def test_rights_other_country_gives_no_rights(client, consenting, fakes, corpus):
@@ -1778,7 +1779,7 @@ def test_ingestion_requires_official_https_urls_and_judgment_reuse_authorization
         with pytest.raises(ValueError):
             _validate_source_url(url)
     with pytest.raises(ValueError, match="inside its data directory"):
-        _load({"file": "..\\outside.pdf"}, tmp_path)
+        _load({"file": "../outside.pdf"}, tmp_path)
 
     calls = []
 
@@ -1841,7 +1842,7 @@ def test_report_removes_internal_processing_notes_and_unverified_quotes():
         "missing_or_unclear": [],
     }
     clean = public_contract_result(result)
-    assert clean["limitations"] == []
+    assert clean["limitations"] == ["OCR can contain mistakes."]
     assert clean["missing_or_unclear"] == []
     assert [clause["title"] for clause in clean["clauses"]] == ["Verified term"]
     assert clean["clauses"][0]["severity_rationale"].startswith("High:")
